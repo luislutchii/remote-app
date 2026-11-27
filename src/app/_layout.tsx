@@ -1,0 +1,59 @@
+/**
+ * REMOTE Root Layout
+ * Main app layout with providers and navigation structure
+ */
+
+import React, { useEffect } from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+import { Slot } from 'expo-router';
+import { SplashScreen } from 'expo-splash-screen';
+import { ThemeProvider } from '../hooks/useTheme';
+import { useFonts } from 'expo-font';
+import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
+
+// Keep splash screen visible until fonts load
+SplashScreen.preventAutoHideAsync();
+
+export default function RootLayout() {
+  const [fontsLoaded] = useFonts({
+    Inter_400Regular,
+    Inter_500Medium,
+    Inter_600SemiBold,
+    Inter_700Bold,
+  });
+
+  useEffect(() => {
+    if (fontsLoaded) {
+      SplashScreen.hideAsync();
+    }
+  }, [fontsLoaded]);
+
+  if (!fontsLoaded) {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.loadingText}>REMOTE</Text>
+      </View>
+    );
+  }
+
+  return (
+    <ThemeProvider>
+      <Slot />
+    </ThemeProvider>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#080B12',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  loadingText: {
+    fontSize: 32,
+    fontWeight: '700',
+    color: '#1677FF',
+    letterSpacing: -0.5,
+  },
+});
