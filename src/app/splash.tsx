@@ -4,7 +4,7 @@
  */
 
 import React, { useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, Animated, Easing, Image } from 'react-native';
+import { View, Text, StyleSheet, Animated, Easing, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useColors, useTextStyles, useDurations, useEasings } from '../../hooks/useTheme';
 
@@ -20,6 +20,9 @@ export default function SplashScreen() {
   const textFadeAnim = useRef(new Animated.Value(0)).current;
   const textSlideAnim = useRef(new Animated.Value(30)).current;
 
+  // useNativeDriver only works on native, not web
+  const nativeDriver = Platform.OS !== 'web';
+
   useEffect(() => {
     // Sequence animations
     Animated.sequence([
@@ -29,13 +32,13 @@ export default function SplashScreen() {
           toValue: 1,
           duration: durations.slow,
           easing: Easing.out(Easing.quad),
-          useNativeDriver: true,
+          useNativeDriver: nativeDriver,
         }),
         Animated.timing(scaleAnim, {
           toValue: 1,
           duration: durations.slow,
           easing: easings.springGentle,
-          useNativeDriver: true,
+          useNativeDriver: nativeDriver,
         }),
       ]),
       // Fade in and slide up text
@@ -44,13 +47,13 @@ export default function SplashScreen() {
           toValue: 1,
           duration: durations.normal,
           easing: Easing.out(Easing.quad),
-          useNativeDriver: true,
+          useNativeDriver: nativeDriver,
         }),
         Animated.timing(textSlideAnim, {
           toValue: 0,
           duration: durations.normal,
           easing: Easing.out(Easing.quad),
-          useNativeDriver: true,
+          useNativeDriver: nativeDriver,
         }),
       ]),
       // Hold
@@ -61,20 +64,20 @@ export default function SplashScreen() {
           toValue: 0,
           duration: durations.normal,
           easing: Easing.in(Easing.quad),
-          useNativeDriver: true,
+          useNativeDriver: nativeDriver,
         }),
         Animated.timing(textFadeAnim, {
           toValue: 0,
           duration: durations.fast,
           easing: Easing.in(Easing.quad),
-          useNativeDriver: true,
+          useNativeDriver: nativeDriver,
         }),
       ]),
     ]).start(() => {
       // Navigate to onboarding or main app
       router.replace('/(auth)/onboarding');
     });
-  }, [router, durations, easings]);
+  }, [router, durations, easings, nativeDriver]);
 
   const animatedLogoStyle = {
     opacity: fadeAnim,

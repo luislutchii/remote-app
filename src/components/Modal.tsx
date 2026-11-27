@@ -102,13 +102,13 @@ const Modal = forwardRef<ModalRef, ModalProps>(
             toValue: 1,
             duration: durations.normal,
             easing: Easing.out(Easing.quad),
-            useNativeDriver: true,
+            useNativeDriver: Platform.OS !== 'web',
           }),
           Animated.timing(slideAnim, {
             toValue: 0,
             duration: durations.normal,
             easing: Easing.out(Easing.quad),
-            useNativeDriver: true,
+            useNativeDriver: Platform.OS !== 'web',
           }),
         ]).start();
         Keyboard.dismiss();
@@ -118,13 +118,13 @@ const Modal = forwardRef<ModalRef, ModalProps>(
             toValue: 0,
             duration: durations.fast,
             easing: Easing.in(Easing.quad),
-            useNativeDriver: true,
+            useNativeDriver: Platform.OS !== 'web',
           }),
           Animated.timing(slideAnim, {
             toValue: position === 'bottom' ? screenHeight : 50,
             duration: durations.fast,
             easing: Easing.in(Easing.quad),
-            useNativeDriver: true,
+            useNativeDriver: Platform.OS !== 'web',
           }),
         ]).start();
       }

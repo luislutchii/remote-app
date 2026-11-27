@@ -14,6 +14,7 @@ import {
   Dimensions,
   TouchableOpacity,
   SafeAreaView,
+  Platform,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -80,7 +81,7 @@ export default function OnboardingScreen() {
       toValue: page * SCREEN_WIDTH,
       duration: durations.normal,
       easing: easings.snap,
-      useNativeDriver: true,
+      useNativeDriver: Platform.OS !== 'web',
     }).start(() => {
       setCurrentPage(page);
       setIsTransitioning(false);
@@ -92,7 +93,7 @@ export default function OnboardingScreen() {
         toValue: i === page ? 1 : 0,
         duration: durations.normal,
         easing: Easing.out(Easing.quad),
-        useNativeDriver: true,
+        useNativeDriver: Platform.OS !== 'web',
       }).start();
     });
   };
@@ -179,7 +180,7 @@ export default function OnboardingScreen() {
         contentContainerStyle={styles.scrollContent}
         onScroll={Animated.event(
           [{ nativeEvent: { contentOffset: { x: scrollX } } }],
-          { useNativeDriver: true }
+          { useNativeDriver: Platform.OS !== 'web' }
         )}
         style={styles.scrollView}
       >

@@ -43,7 +43,7 @@ const BottomNavigation = ({ tabs, style, testID }: BottomNavigationProps) => {
       toValue: index * tabWidth,
       duration: durations.normal,
       easing: Easing.out(Easing.quad),
-      useNativeDriver: true,
+      useNativeDriver: Platform.OS !== 'web',
     }).start();
   };
 

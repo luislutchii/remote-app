@@ -15,7 +15,7 @@ import {
   Animated,
   Easing,
   Dimensions,
-} from 'react-native';
+} , Platform } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useColors, useTextStyles, useSpacing, useDurations, useEasings, useBorderRadius, useShadows } from '../../hooks/useTheme';
@@ -99,13 +99,13 @@ export default function DashboardScreen() {
         toValue: 1,
         duration: durations.slow,
         easing: Easing.out(Easing.quad),
-        useNativeDriver: true,
+        useNativeDriver: Platform.OS !== 'web',
       }),
       Animated.timing(slideAnim, {
         toValue: 0,
         duration: durations.slow,
         easing: easings.springGentle,
-        useNativeDriver: true,
+        useNativeDriver: Platform.OS !== 'web',
       }),
     ]).start();
   }, [durations, easings]);

@@ -4,15 +4,17 @@
  */
 
 import React, { useEffect } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, Platform } from 'react-native';
 import { Slot } from 'expo-router';
 import { SplashScreen } from 'expo-splash-screen';
 import { ThemeProvider } from '../hooks/useTheme';
 import { useFonts } from 'expo-font';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
 
-// Keep splash screen visible until fonts load
-SplashScreen.preventAutoHideAsync();
+// Keep splash screen visible until fonts load (native only)
+if (Platform.OS !== 'web') {
+  SplashScreen.preventAutoHideAsync();
+}
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
@@ -23,12 +25,13 @@ export default function RootLayout() {
   });
 
   useEffect(() => {
-    if (fontsLoaded) {
+    if (fontsLoaded && Platform.OS !== 'web') {
       SplashScreen.hideAsync();
     }
   }, [fontsLoaded]);
 
-  if (!fontsLoaded) {
+  // On web, fonts load synchronously or we don't block
+  if (!fontsLoaded && Platform.OS !== 'web') {
     return (
       <View style={styles.container}>
         <Text style={styles.loadingText}>REMOTE</Text>
