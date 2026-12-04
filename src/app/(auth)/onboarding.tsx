@@ -3,7 +3,7 @@
  * Multi-page onboarding with animated transitions
  */
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useMemo } from 'react';
 import {
   View,
   Text,
@@ -52,7 +52,7 @@ const onboardingData = [
     description: 'Seus dados ficam protegidos. Criptografia de ponta a ponta e controle total do que compartilha.',
     gradient: ['#8B5CF6', '#A78BFA'],
   },
-];
+] as const;
 
 export default function OnboardingScreen() {
   const router = useRouter();
@@ -66,8 +66,9 @@ export default function OnboardingScreen() {
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   const scrollX = useRef(new Animated.Value(0)).current;
-  const pageAnimations = onboardingData.map((_, i) =>
-    useRef(new Animated.Value(i === 0 ? 1 : 0)).current
+  const pageAnimations = useMemo(
+    () => onboardingData.map((_, i) => new Animated.Value(i === 0 ? 1 : 0)),
+    []
   );
 
   const totalPages = onboardingData.length;
@@ -88,7 +89,7 @@ export default function OnboardingScreen() {
     });
 
     // Animate page elements
-    pageAnimations.forEach((anim, i) => {
+    pageAnimations.forEach((anim: Animated.Value, i: number) => {
       Animated.timing(anim, {
         toValue: i === page ? 1 : 0,
         duration: durations.normal,
@@ -179,6 +180,7 @@ export default function OnboardingScreen() {
         scrollEnabled={false}
         contentContainerStyle={styles.scrollContent}
         onScroll={Animated.event(
+          // eslint-disable-next-line react-hooks/rules-of-hooks
           [{ nativeEvent: { contentOffset: { x: scrollX } } }],
           { useNativeDriver: Platform.OS !== 'web' }
         )}

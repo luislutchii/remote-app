@@ -89,10 +89,10 @@ export default function ReceiveScreen() {
   const [connectedTime, setConnectedTime] = useState(0);
   const [dataUsed, setDataUsed] = useState(0);
 
-  const fadeAnim = useRef(new Animated.Value(0)).current;
-  const slideAnim = useRef(new Animated.Value(30)).current;
+  const fadeAnim = useRef(new Animated.Value(0));
+    const slideAnim = useRef(new Animated.Value(30));
 
-  useEffect(() => {
+    useEffect(() => {
     Animated.parallel([
       Animated.timing(fadeAnim, {
         toValue: 1,
@@ -110,43 +110,43 @@ export default function ReceiveScreen() {
   }, [durations, easings]);
 
   const animatedStyle = {
-    opacity: fadeAnim,
-    transform: [{ translateY: slideAnim }],
-  };
-
-  // Simulate connection progress
-  useEffect(() => {
-    if (step === 'connecting') {
-      const interval = setInterval(() => {
-        setConnectionProgress(prev => {
-          if (prev >= 100) {
-            clearInterval(interval);
-            setStep('connected');
-            setConnectedTime(Date.now());
-            startConnectionTimer();
-            return 100;
-          }
-          return prev + 10;
-        });
-      }, 300);
-      return () => clearInterval(interval);
-    }
-  }, [step]);
+      opacity: fadeAnim.current,
+      transform: [{ translateY: slideAnim.current }],
+    };
 
   // Connection timer
-  useEffect(() => {
-    if (step !== 'connected') return;
-    const interval = setInterval(() => {
-      setConnectedTime(prev => prev + 1000);
-      // Simulate data usage
-      setDataUsed(prev => prev + Math.random() * 1024 * 100); // ~100KB/s
-    }, 1000);
-    return () => clearInterval(interval);
-  }, [step]);
+    const startConnectionTimer = () => {
+      setConnectedTime(Date.now());
+    };
 
-  const startConnectionTimer = () => {
-    setConnectedTime(Date.now());
-  };
+    useEffect(() => {
+      if (step !== 'connected') return;
+      const interval = setInterval(() => {
+        setConnectedTime(prev => prev + 1000);
+        // Simulate data usage
+        setDataUsed(prev => prev + Math.random() * 1024 * 100); // ~100KB/s
+      }, 1000);
+      return () => clearInterval(interval);
+    }, [step]);
+
+    // Simulate connection progress
+    useEffect(() => {
+      if (step === 'connecting') {
+        const interval = setInterval(() => {
+          setConnectionProgress(prev => {
+            if (prev >= 100) {
+              clearInterval(interval);
+              setStep('connected');
+              setConnectedTime(Date.now());
+              startConnectionTimer();
+              return 100;
+            }
+            return prev + 10;
+          });
+        }, 300);
+        return () => clearInterval(interval);
+      }
+    }, [step, startConnectionTimer]);
 
   const formatTime = (ms: number): string => {
     const totalSeconds = Math.floor(ms / 1000);

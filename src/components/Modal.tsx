@@ -17,7 +17,7 @@ import {
   BackHandler,
   SafeAreaView,
 } from 'react-native';
-import { useColors, useBorderRadius, useShadows, useSpacing, useDurations, useEasings, useZIndex } from '../hooks/useTheme';
+import { useColors, useBorderRadius, useShadows, useSpacing, useDurations, useTextStyles } from '../hooks/useTheme';
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 export type ModalPosition = 'center' | 'bottom';
@@ -74,7 +74,8 @@ const Modal = forwardRef<ModalRef, ModalProps>(
     const shadows = useShadows();
     const spacing = useSpacing();
     const durations = useDurations();
-    const zIndex = useZIndex();
+    const textStyles = useTextStyles();
+    const zIndex = { modalBackdrop: 1000, modal: 1010 };
 
     const fadeAnim = useRef(new Animated.Value(0)).current;
     const slideAnim = useRef(new Animated.Value(0)).current;
@@ -139,7 +140,11 @@ const Modal = forwardRef<ModalRef, ModalProps>(
     const borderRadiusValue = position === 'bottom' ? borderRadius['2xl'] : borderRadius.xl;
 
     const backdropStyle: ViewStyle = {
-      ...StyleSheet.absoluteFillObject,
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      bottom: 0,
+      left: 0,
       backgroundColor: colors.overlay,
       zIndex: zIndex.modalBackdrop,
       opacity: fadeAnim,
@@ -217,8 +222,8 @@ const Modal = forwardRef<ModalRef, ModalProps>(
               )}
               {(title || subtitle) && (
                 <View style={{ flex: 1, paddingHorizontal: spacing[3] }}>
-                  {title && <Text style={{ ...useTextStyles().headlineSmall, color: colors.text }}>{title}</Text>}
-                  {subtitle && <Text style={{ ...useTextStyles().bodySmall, color: colors.textMuted, marginTop: 2 }}>{subtitle}</Text>}
+                  {title && <Text style={{ ...textStyles.headlineSmall, color: colors.text }}>{title}</Text>}
+                  {subtitle && <Text style={{ ...textStyles.bodySmall, color: colors.textMuted, marginTop: 2 }}>{subtitle}</Text>}
                 </View>
               )}
               <View style={{ width: 36 }} />

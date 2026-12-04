@@ -15,7 +15,8 @@ import {
   Animated,
   Easing,
   Dimensions,
-} , Platform } from 'react-native';
+  Platform,
+} from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useColors, useTextStyles, useSpacing, useDurations, useEasings, useBorderRadius, useShadows } from '../../hooks/useTheme';

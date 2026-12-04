@@ -16,7 +16,8 @@ import {
   Dimensions,
   Alert,
   Switch,
-} , Platform } from 'react-native';
+  Platform,
+} from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useColors, useTextStyles, useSpacing, useDurations, useEasings } from '../../hooks/useTheme';

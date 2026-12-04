@@ -5,8 +5,8 @@
 
 import React, { useEffect } from 'react';
 import { View, Text, StyleSheet, Platform } from 'react-native';
-import { Slot } from 'expo-router';
-import { SplashScreen } from 'expo-splash-screen';
+import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { ThemeProvider } from '../hooks/useTheme';
 import { useFonts } from 'expo-font';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
@@ -41,7 +41,18 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider>
-      <Slot />
+      <Stack>
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="(auth)/onboarding" options={{ headerShown: false }} />
+        <Stack.Screen name="(auth)/login" options={{ headerShown: false }} />
+        <Stack.Screen name="(auth)/register" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)/index" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)/share" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)/receive" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)/history" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)/profile" options={{ headerShown: false }} />
+        <Stack.Screen name="connection/detail" options={{ headerShown: false }} />
+      </Stack>
     </ThemeProvider>
   );
 }

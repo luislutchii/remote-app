@@ -114,7 +114,7 @@ export default function RegisterScreen() {
     setIsLoading(true);
 
     // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await new Promise<void>((resolve) => setTimeout(resolve, 1500));
 
     setIsLoading(false);
 

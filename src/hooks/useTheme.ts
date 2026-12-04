@@ -39,7 +39,7 @@ const defaultTheme: Theme = {
   isDark: true,
 };
 
-const ThemeContext = createContext<Theme>(defaultTheme);
+const ThemeContext = createContext<Theme | undefined>(undefined);
 
 interface ThemeProviderProps {
   children: ReactNode;
@@ -58,7 +58,8 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
 export function useTheme(): Theme {
   const context = useContext(ThemeContext);
   if (!context) {
-    throw new Error('useTheme must be used within a ThemeProvider');
+    // Return default theme instead of throwing (for components rendered outside provider)
+    return defaultTheme;
   }
   return context;
 }

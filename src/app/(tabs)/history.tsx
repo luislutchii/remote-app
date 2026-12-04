@@ -15,7 +15,8 @@ import {
   Easing,
   Dimensions,
   RefreshControl,
-} , Platform } from 'react-native';
+  Platform,
+} from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useColors, useTextStyles, useSpacing, useDurations, useEasings } from '../../hooks/useTheme';
@@ -127,32 +128,32 @@ export default function HistoryScreen() {
   const easings = useEasings();
 
   const [filter, setFilter] = useState<'all' | 'shares' | 'connections' | 'payments'>('all');
-  const [refreshing, setRefreshing] = useState(false);
+    const [refreshing, setRefreshing] = useState(false);
 
-  const fadeAnim = useRef(new Animated.Value(0)).current;
-  const slideAnim = useRef(new Animated.Value(30)).current;
+    const fadeAnim = useRef(new Animated.Value(0));
+      const slideAnim = useRef(new Animated.Value(30));
 
-  useEffect(() => {
-    Animated.parallel([
-      Animated.timing(fadeAnim, {
-        toValue: 1,
-        duration: durations.slow,
-        easing: Easing.out(Easing.quad),
-        useNativeDriver: Platform.OS !== 'web',
-      }),
-      Animated.timing(slideAnim, {
-        toValue: 0,
-        duration: durations.slow,
-        easing: easings.springGentle,
-        useNativeDriver: Platform.OS !== 'web',
-      }),
-    ]).start();
-  }, [durations, easings]);
+      useEffect(() => {
+        Animated.parallel([
+          Animated.timing(fadeAnim, {
+            toValue: 1,
+            duration: durations.slow,
+            easing: Easing.out(Easing.quad),
+            useNativeDriver: Platform.OS !== 'web',
+          }),
+          Animated.timing(slideAnim, {
+            toValue: 0,
+            duration: durations.slow,
+            easing: easings.springGentle,
+            useNativeDriver: Platform.OS !== 'web',
+          }),
+        ]).start();
+      }, [durations, easings]);
 
-  const animatedStyle = {
-    opacity: fadeAnim,
-    transform: [{ translateY: slideAnim }],
-  };
+      const animatedStyle = {
+        opacity: fadeAnim,
+        transform: [{ translateY: slideAnim }],
+      };
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -233,7 +234,7 @@ export default function HistoryScreen() {
           </View>
         </View>
 
-        <View style={styles.activityContent} style={{ flex: 1 }}>
+        <View style={[styles.activityContent, { flex: 1 }]}>
           <View style={styles.activityHeader}>
             <Text style={styles.activityTitle}>{item.title}</Text>
             <Text style={styles.activityTime}>{formatTimeAgo(item.timestamp)}</Text>

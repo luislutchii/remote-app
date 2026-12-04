@@ -14,6 +14,7 @@ import {
   Easing,
   Dimensions,
   Platform,
+  Alert,
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -201,7 +202,7 @@ export default function ConnectionDetailScreen() {
                 </View>
               </View>
 
-              <View style={styles.statusInfo} style={{ flex: 1 }}>
+              <View style={[styles.statusInfo, { flex: 1 }]}>
                 <Text style={styles.statusTitle}>{connection.title}</Text>
                 <Text style={styles.statusDescription}>{connection.description}</Text>
               </View>
@@ -244,7 +245,7 @@ export default function ConnectionDetailScreen() {
                 </View>
                 <View style={styles.detailItem}>
                   <Text style={styles.detailLabel}>Código de acesso</Text>
-                  <Text style={styles.detailValue} style={{ fontFamily: 'monospace' }}>{connection.accessCode || '—'}</Text>
+                  <Text style={[styles.detailValue, { fontFamily: 'monospace' }]}>{connection.accessCode || '—'}</Text>
                 </View>
                 <View style={styles.detailItem}>
                   <Text style={styles.detailLabel}>Limite de dados</Text>

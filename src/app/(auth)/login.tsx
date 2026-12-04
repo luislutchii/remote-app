@@ -17,6 +17,7 @@ import {
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useColors, useTextStyles, useSpacing, useBorderRadius } from '../../hooks/useTheme';
+import { Spacing as spacing } from '../../constants';
 import Button from '../../components/Button';
 import Input from '../../components/Input';
 
@@ -70,7 +71,7 @@ export default function LoginScreen() {
     setIsLoading(true);
 
     // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await new Promise<void>((resolve) => setTimeout(resolve, 1500));
 
     setIsLoading(false);
 
